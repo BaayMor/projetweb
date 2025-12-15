@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -16,12 +16,14 @@ import RequireAdmin from './admin/RequireAdmin';
 
 const App = () => {
     const [showLogin, setShowLogin] = useState(false);
+    const location = useLocation();
+    const isAdminRoute = location.pathname.startsWith('/admin');
     
     return (
         <>
             {showLogin ? <LoginPopup setShowLogin={setShowLogin} /> : <></>}
             <div className='app'>
-                <Navbar setShowLogin={setShowLogin} />
+                {!isAdminRoute && <Navbar setShowLogin={setShowLogin} />}
                 <Routes>
                     <Route path='/' element={<Home />} />
                     <Route path='/cart' element={<Cart />} />
@@ -41,7 +43,7 @@ const App = () => {
                         <Route path='orders' element={<AdminDashboard />} />
                     </Route>
                 </Routes>
-                <Footer />
+                {!isAdminRoute && <Footer />}
             </div>
             <ToastContainer position="top-right" autoClose={2500} />
         </>
