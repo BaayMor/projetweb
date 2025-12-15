@@ -23,15 +23,25 @@ const AdminLogin = () => {
     try {
       const { data } = await axios.post(`${API_URL}/auth/login`, form);
       if (data?.token) {
+        // Vérifier que l'utilisateur a le rôle admin avant de permettre l'accès
+        const payload = data.token.split(".")[1];
+        const decoded = JSON.parse(atob(payload));
+
+        if (decoded.role !== "admin") {
+          toast.error("Accès refusé : Vous devez être administrateur");
+          return;
+        }
+
         login(data.token);
-        toast.success("Connecté");
+        toast.success("Connecté en tant qu'administrateur");
         navigate("/admin/products");
       } else {
         toast.error("Login échoué");
       }
     } catch (error) {
       const message =
-        error?.response?.data?.message || "Identifiants invalides ou droits insuffisants";
+        error?.response?.data?.message ||
+        "Identifiants invalides ou droits insuffisants";
       toast.error(message);
     } finally {
       setLoading(false);
@@ -117,4 +127,3 @@ const styles = {
 };
 
 export default AdminLogin;
-
