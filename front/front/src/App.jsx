@@ -12,6 +12,9 @@ import LoginPopup from './components/LoginPopup/loginpopup';
 import AdminLayout from './admin/AdminLayout';
 import AdminLogin from './admin/AdminLogin';
 import AdminDashboard from './admin/AdminDashboard';
+import AdminProducts from './admin/AdminProducts';
+import AdminOrders from './admin/AdminOrders';
+import AdminProductForm from './admin/AdminProductForm';
 import RequireAdmin from './admin/RequireAdmin';
 
 const App = () => {
@@ -38,9 +41,9 @@ const App = () => {
                         }
                     >
                         <Route index element={<AdminDashboard />} />
-                        <Route path='products' element={<AdminDashboard />} />
-                        <Route path='products/new' element={<AdminDashboard />} />
-                        <Route path='orders' element={<AdminDashboard />} />
+                        <Route path='products' element={<AdminProducts />} />
+                        <Route path='products/new' element={<AdminProductForm />} />
+                        <Route path='orders' element={<AdminOrders />} />
                     </Route>
                 </Routes>
                 {!isAdminRoute && <Footer />}
