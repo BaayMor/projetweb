@@ -54,6 +54,9 @@ const Navbar = ({ setShowLogin }) => {
           </Link>
           <div className={getTotalCartAmount() > 0 ? "dot" : ""}></div>
         </div>
+      <Link to="/admin" className="navbar-admin-link">
+        Admin
+      </Link>
         <button onClick={() => setShowLogin(true)}>Sign in</button>
       </div>     
     </div>
