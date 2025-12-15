@@ -18,7 +18,7 @@
 .navbar-right{
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: 20px;
 }
 .navbar button{
     background: transparent;
@@ -28,6 +28,19 @@
     padding: 10px 30px;
     border-radius: 50px;
     cursor: pointer;
+}
+.navbar-admin-link{
+    border: 1px solid #49557e;
+    color: #49557e;
+    padding: 10px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.navbar-admin-link:hover{
+    background: #49557e;
+    color: white;
+    transition: all 0.2s ease-in-out;
 }
 .navbar button:hover{
     background-color: tomato;

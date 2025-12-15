@@ -3,11 +3,13 @@ import './navbar.css'
 import { assets } from '../../assets/frontend_assets/assets'
 import { Link } from 'react-router-dom'
 import { StoreContext } from '../../context/StoreContext';
+import { useAuth } from '../../context/AuthContext';
 
 const Navbar = ({ setShowLogin }) => {
   
   const [menu, setMenu] = useState("home");
   const { getTotalCartAmount } = useContext(StoreContext); // <-- Maintenant useContext est défini
+  const { isAuthenticated, logout } = useAuth();
   
   return (
     <div className='navbar'>
@@ -54,7 +56,14 @@ const Navbar = ({ setShowLogin }) => {
           </Link>
           <div className={getTotalCartAmount() > 0 ? "dot" : ""}></div>
         </div>
-        <button onClick={() => setShowLogin(true)}>Sign in</button>
+      <Link to="/admin" className="navbar-admin-link">
+        Admin
+      </Link>
+        {isAuthenticated ? (
+          <button onClick={logout}>Logout</button>
+        ) : (
+          <button onClick={() => setShowLogin(true)}>Sign in</button>
+        )}
       </div>     
     </div>
   )

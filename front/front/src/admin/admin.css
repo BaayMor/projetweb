@@ -31,6 +31,21 @@
   gap: 12px;
 }
 
+.admin-navbar__home {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid #374151;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.admin-navbar__home:hover {
+  background: #f97316;
+  color: #fff;
+  border-color: #f97316;
+}
+
 .admin-navbar__avatar {
   height: 36px;
   width: 36px;

@@ -4,7 +4,7 @@ import { StoreContext } from '../../../context/StoreContext';
 import { useNavigate } from 'react-router-dom'; // <-- Ajout de useNavigate
 
 const Cart = () => {
-    const { cartItems, food_list, removeFromCart, getTotalCartAmount } = useContext(StoreContext);
+    const { cartItems, foodList, removeFromCart, getTotalCartAmount } = useContext(StoreContext);
     const navigate = useNavigate();
     
     return (
@@ -20,8 +20,8 @@ const Cart = () => {
                 </div>
                 <hr />
                 
-                {/* Vérification si food_list existe */}
-                {food_list && food_list.map((item, index) => {
+                {/* Vérification si foodList existe */}
+                {foodList && foodList.map((item, index) => {
                     if (cartItems[item._id] > 0) {
                         return (
                           <div key={index}> {/* <-- Ajout de key */}
@@ -41,7 +41,7 @@ const Cart = () => {
                 })}
                 
                 {/* Message si panier vide */}
-                {(!food_list || Object.keys(cartItems).length === 0) && (
+                {(!foodList || Object.keys(cartItems).length === 0) && (
                   <p className='empty-cart'>Your cart is empty</p>
                 )}
             </div>
