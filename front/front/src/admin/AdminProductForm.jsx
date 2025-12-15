@@ -17,6 +17,7 @@ const AdminProductForm = () => {
     bestseller: false,
     images: "",
   });
+  const [selectedFiles, setSelectedFiles] = useState([]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -26,22 +27,43 @@ const AdminProductForm = () => {
     }));
   };
 
+  const handleFileChange = (e) => {
+    const files = Array.from(e.target.files);
+    setSelectedFiles(files);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const payload = {
-        name: form.name,
-        description: form.description,
-        price: Number(form.price),
-        category: form.category,
-        bestseller: form.bestseller,
-        images: form.images
+      const formData = new FormData();
+
+      // Ajouter les champs du produit
+      formData.append("name", form.name);
+      formData.append("description", form.description);
+      formData.append("price", Number(form.price));
+      formData.append("category", form.category);
+      formData.append("bestseller", form.bestseller);
+
+      // Si des fichiers sont sélectionnés, les ajouter au FormData
+      if (selectedFiles.length > 0) {
+        selectedFiles.forEach((file) => {
+          formData.append("images", file);
+        });
+      } else if (form.images) {
+        // Sinon, utiliser les URLs saisies manuellement
+        const imageUrls = form.images
           .split(",")
           .map((i) => i.trim())
-          .filter(Boolean),
-      };
-      await axios.post(`${API_URL}/products`, payload);
+          .filter(Boolean);
+        formData.append("images", JSON.stringify(imageUrls));
+      }
+
+      await axios.post(`${API_URL}/products`, formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
       toast.success("Produit créé");
       navigate("/admin/products");
     } catch (err) {
@@ -57,7 +79,10 @@ const AdminProductForm = () => {
       <div className="admin-card">
         <div className="admin-card__header">
           <h2>Ajouter un produit</h2>
-          <button className="admin-btn" onClick={() => navigate("/admin/products")}>
+          <button
+            className="admin-btn"
+            onClick={() => navigate("/admin/products")}
+          >
             Retour à la liste
           </button>
         </div>
@@ -105,17 +130,43 @@ const AdminProductForm = () => {
               />
             </label>
           </div>
-          <label>
-            URLs d'images (séparées par des virgules)
-            <input
-              type="text"
-              name="images"
-              placeholder="https://... , https://..."
-              value={form.images}
-              onChange={handleChange}
-              required
-            />
-          </label>
+
+          <div style={{ marginBottom: "16px" }}>
+            <h4>Images du produit</h4>
+            <label>
+              Uploader des images locales (recommandé)
+              <input
+                type="file"
+                multiple
+                accept="image/*"
+                onChange={handleFileChange}
+                style={{ marginTop: "8px" }}
+              />
+              {selectedFiles.length > 0 && (
+                <div
+                  style={{ marginTop: "8px", fontSize: "14px", color: "#666" }}
+                >
+                  {selectedFiles.length} fichier(s) sélectionné(s)
+                </div>
+              )}
+            </label>
+
+            <p style={{ margin: "8px 0", fontSize: "14px", color: "#666" }}>
+              OU
+            </p>
+
+            <label>
+              URLs d'images (séparées par des virgules)
+              <input
+                type="text"
+                name="images"
+                placeholder="https://... , https://..."
+                value={form.images}
+                onChange={handleChange}
+                disabled={selectedFiles.length > 0}
+              />
+            </label>
+          </div>
           <label className="admin-checkbox">
             <input
               type="checkbox"
@@ -135,4 +186,3 @@ const AdminProductForm = () => {
 };
 
 export default AdminProductForm;
-
